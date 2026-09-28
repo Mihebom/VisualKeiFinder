@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${artistname}"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<!--Navbar that takes you to homepage and gives you options to search for artists -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">V-Kei Finder</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="/">Home</a>
+                </li>
+                <!--                <li class="nav-item">-->
+                <!--                    <a class="nav-link" href="#">Link</a>-->
+                <!--                </li>-->
+                <!--                <li class="nav-item">-->
+                <!--                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>-->
+                <!--                </li>-->
+            </ul>
+            <form class="d-flex w-25" method="get" action="/v1/search/search_result" role="search">
+                <input class="form-control me-2" name="search" required="required" type="search"
+                       placeholder="Search"/>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="d-flex flex-column align-items-center">
+
+        <div class="py-3">
+            <!-- Display artist name and a random cover from one of their releases -->  
+            
+            <div class="d-flex flex-column align-items-center py-lg-5 text-center">
+            <div>
+                <img th:if="${!#strings.isEmpty(img)}" th:src="${img}" alt=""/>
+                <img th:unless="${!#strings.isEmpty(img)}"
+                     src="https://lastfm.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png" alt="">
+                <h1 class="fw-light" th:text="${artistname}"></h1>
+                <div id="container_fr_view5">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <section class="container">
+              
+
+                <!-- Streaming URLS -->
+                <div id="container_fr_view3">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="p-3">
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="album p-5 bg-body-tertiary">
+    <div class="container">
+
+
+        <!-- List of Artist Releases -->
+        <div id="container_fr_view1">
+            <div class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="container_fr_view2">
+            <div class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+            <!-- flex-nowrap and overflow study it is makes a vertical scrollable list using boostrap
+           g = gutter which is the spacing between column elements in this case in on all sides of each item
+            -->
+
+        <!-- Similar artists -->
+
+        <div>
+
+            <h1 class="text-center p-5">Similar Artists:</h1>
+
+        </div>
+        <div id="container_fr_view4" class="row flex-nowrap overflow-x-auto row-cols-sm-3 g-3 pb-3">
+            <div class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js" integrity="sha512-+k1pnlgt4F1H8L7t3z95o3/KO+o78INEcXTbnoJQ/F2VqDVhWoaiVml/OEHv9HsVgxUaVW+IbiZPUJQfF/YxZw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+<script th:inline="javascript">
+    $(document).ready(function() {
+        console.log('Welcome to console....');
+        // Load fragments
+        loadFragments();
+
+        test();
+
+    });
+
+    //check how
+    function test() {
+
+        // Check every 2 seconds to see if the first fragment has loaded by checking if the loading icon is still
+        // active, if not then execute the function within the predicate
+        setTimeout(function() {
+            if(document.querySelector("div[id='container_fr_view1']").querySelector("div[class='spinner-border']") == null){
+
+
+                if(window.location.href.includes("artist")) {
+                    let tracks = document.getElementById("top-track-container").getElementsByTagName("a");
+
+                    for (let track of tracks) {
+
+                        track.addEventListener("click", (e) => {
+
+                            localStorage.setItem("clickedTrack", track.getAttribute("id"))
+                        })
+
+                    }
+                } else if(window.location.pathname.includes("/")) {
+                    let genres = document.getElementById("genre-containers").getElementsByClassName("col-sm-3 item");
+
+                    for (let genre of genres) {
+
+                        genre.addEventListener("click", (e) => {
+                            localStorage.setItem("genreTitle", genre.getAttribute("id"));
+                        })
+
+                    }
+                }
+
+            } else {
+                test();
+            }
+        },2000);
+
+    }
+
+
+    //Go over this first thing tomorrow
+    function loadFragments() {
+
+
+        loadFragment1();
+
+        loadFragment2();
+
+        loadFragment3();
+
+        loadFragment4();
+
+        loadFragment5();
+
+    }
+
+
+    function loadFragment1(){
+        let artistName = /*[[${param.artist}]]*/ ""
+
+        let url = "/v1/artist/fragments/fr_view1?artist=" + artistName[0]
+
+        console.log(encodeURI(url))
+
+
+        // Load fragment view 1 and replace container
+        $('#container_fr_view1').load( encodeURI(url), function () {
+
+        });
+
+    }
+
+    function loadFragment2(){
+
+        let artistId = /*[[${param.id}]]*/ ""
+
+        let artistName = /*[[${param.artist}]]*/ ""
+
+        let url = "/v1/artist/fragments/fr_view2?artist=" + artistName[0] + "&id=" + artistId[0];
+
+        console.log(encodeURI(url))
+
+
+        // Load fragment view 1 and replace container
+        $('#container_fr_view2').load( encodeURI(url), function () {
+
+        });
+
+    }
+
+    function loadFragment3(){
+
+        let artistId = /*[[${param.id}]]*/ 0
+
+        let url = "/v1/artist/fragments/fr_view3?id=" + artistId[0];
+
+        console.log(encodeURI(url))
+
+        $('#container_fr_view3').load(encodeURI(url), function () {
+
+        })
+
+
+    }
+
+    function loadFragment4(){
+
+        let artist = /*[[${param.artist}]]*/ "";
+
+        let id = /*[[${param.id}]]*/ "";
+
+        let url = "/v1/artist/fragments/fr_view4?artist=" + artist[0] + "&id=" + id[0];
+
+        console.log(encodeURI(url))
+        $('#container_fr_view4').load(encodeURI(url), function () {
+
+        })
+
+    }
+
+    function loadFragment5(){
+
+        let id = /*[[${param.id}]]*/ "";
+
+        let url = "/v1/artist/fragments/fr_view5?id=" + id[0];
+        console.log(encodeURI(url))
+
+        $('#container_fr_view5').load(encodeURI(url), function () {
+
+        })
+
+    }
+
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>

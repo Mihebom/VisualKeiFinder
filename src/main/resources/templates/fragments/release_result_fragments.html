@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Releases</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+
+<div th:fragment="fr_view4">
+
+
+    <!-- Results from genre-specific search -->
+    <div class="container">
+
+        <div class="d-flex flex-column align-items-start">
+
+            <label class="pb-2 fs-4 fw-semibold">Sort By</label>
+            <div class="pb-3">
+                <select class="form-select form-select-lg w-auto mb-3" id="filter">
+                    <option class="fw-normal" value="rel" selected> Relevance</option>
+                    <option class="fw-normal" value="az">A-Z</option>
+                    <option class="fw-normal" value="za">Z-A</option>
+                    <option class="fw-normal" value="new">Release: Newest - Oldest</option>
+                    <option class="fw-normal" value="old">Release: Oldest - Newest</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="result-container" class="row row-cols-sm-2 g-3 pb-3">
+            <div th:each="release:${releases}" class="col-sm-3 item">
+                <div class="card shadow-sm">
+
+                    <a th:href="@{/v1/release/data(title=${release.title},artist=${param.artist},releaseId=${release.id})}">
+                        <img class="card-img-top" th:if="${!#strings.isEmpty(release.getCoverUrl())}"
+                             th:src="${release.coverUrl}" alt=""/>
+                        <img class="card-img-top" th:unless="${!#strings.isEmpty(release.getCoverUrl())}"
+                             src="https://lastfm.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png" alt=""/>
+                    </a>
+
+                    <div class="card-body text-center"><p class="card-text text fs-4 fw-normal text-wrap" th:text="${release.title}"></p>
+                    </div>
+                    <input name="releaseDate" th:value="${release.releaseDate}" type="hidden"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination visual kei artists-->
+    <nav class="d-flex justify-content-center" aria-label="pagination for artist releases">
+        <div class="d-inline-flex flex-column align-items-center p-4" id="filter-container">
+            <div id="pageNumCounter" th:value="${param.page}"></div>
+            <ul th:with="val=${param.genre}" class="pagination pagination-lg justify-content-center" id="pageNumContainer"
+                th:value="${pageNums}">
+            </ul>
+
+            <div>
+                <p class="text-center" id="filter-pageOf"></p>
+                <div class="container">
+                    <div class="row">
+                        <input class="col w-auto me-2 form-control form-control-lg" id="filter-search"
+                               placeholder="Page Filter"></input>
+                        <button class="col btn btn-lg btn-outline-success" id="filter-submit" type="button">Go!</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <script src="/sort.js"></script>
+    <script src="/paginationLogic.js"></script>
+
+</div>
+
+</body>
+</html>

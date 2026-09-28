@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+
+
+<!--action = where to send form-data when submitted i.e. what endpoint
+    method = HTTP method to use when sending form-data (should match request mapping of desired endpoint)
+
+    if we are sending data between pages only use ${param.nameOfFormAttribute} in page that will receive the form data
+    if we are sending data from a page to a controller, ensure controller has the appropriate @RequestParam to bind the necessary form data to a method param
+    for use within method
+ -->
+
+<!--
+ ${attributePlaceholder}
+ - used by thymeleaf expressions, to extract the correct attribute data sent from models
+
+ var:${attributePlaceholder}
+ - assigning the data returned from a model to a variable
+ - can extract data from var like a normal java var e.g. var.id, but it must be enclosed in ${}
+ - can only be used within thyme leaf expressions
+
+ -->
+    <form th:each="artist:${artists}" action="/v1/artist/artist_page" method="get">
+        <button name="id" th:value="${artist.id}" th:text="${artist.name}"></button>
+        <input name="artist" th:value="${artist.name}" type="hidden" >
+    </form>
+
+
+
+</html>

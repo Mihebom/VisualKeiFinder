@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+<div th:fragment="fr_view3" class="row row-cols-sm-2 g-3 pb-3">
+
+
+    <div th:if="${#lists.size(artists) != 0}" th:each="artist,iStat:${artists}" class="col-sm-3 item">
+        <div th:if="${iStat.count >= 1}" class="card shadow-sm">
+            <a th:href="@{/v1/artist/artist_page(id=${artist.id},artist=${artist.name})}">
+                <img width="100%" height="100%" th:if="${!#strings.isEmpty(artist.image)}"
+                     th:src="${artist.image}" alt=""/>
+                <img width="100%" height="100%" th:unless="${!#strings.isEmpty(artist.image)}"
+                     href="https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png" alt=""/>
+            </a>
+
+            <div class="card-body text-center"><p class="card-text text fs-4 fw-normal" th:text="${artist.name}"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-sm-12 item" th:unless="${#lists.size(artists) != 0}" th:insert="fragments/search_page_fragments :: fr_view5">
+
+    </div>
+
+    <div class="col-sm-12 item">
+
+        <h1 class="text-center">Similar Artists:</h1>
+    </div>
+
+    <div th:if="${#lists.size(similar) != 0}" th:each="similar:${similar}" class="col-sm-3 item">
+        <div class="card shadow-sm">
+
+            <a th:href="@{/v1/artist/artist_page(id=${similar.id},artist=${similar.name})}">
+                <img width="100%" height="100%" th:if="${!#strings.isEmpty(similar.getCoverImg())}"
+                     th:src="${similar.getCoverImg()}" alt=""/>
+                <img width="100%" height="100%" th:unless="${!#strings.isEmpty(similar.getCoverImg())}"
+                     href="https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png" alt=""/>
+            </a>
+
+            <div class="card-body text-center"><p class="card-text text fs-4 fw-normal" th:text="${similar.name}"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-sm-12 item" th:if="${#lists.size(similar) == 0 || #lists.size(artists) == 0}" th:insert="fragments/search_page_fragments :: fr_view6">
+
+    </div>
+
+
+</div>
+
+<!--<div th:fragment="fr_view4" class="row row-cols-sm-2 g-3 pb-3">-->
+
+
+
+<!--    <div th:each="similar:${similar}" class="col-sm-3 item">-->
+<!--        <div class="card shadow-sm">-->
+
+<!--            <a th:href="@{/v1/artist/artist_page(id=${similar.id},artist=${similar.name})}">-->
+<!--                <img width="100%" height="100%" th:if="${!#strings.isEmpty(similar.getCoverImg())}"-->
+<!--                     th:src="${similar.getCoverImg()}" alt=""/>-->
+<!--                <img width="100%" height="100%" th:unless="${!#strings.isEmpty(similar.getCoverImg())}"-->
+<!--                     href="https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png" alt=""/>-->
+<!--            </a>-->
+
+<!--            <div class="card-body text-center"><p class="card-text text fs-4 fw-normal" th:text="${similar.name}"></p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</div>-->
+
+<div th:fragment="fr_view5">
+
+    <p class="fs-2 text-center">No Results for Query Found</p>
+
+</div>
+
+<div  th:fragment="fr_view6">
+
+    <p class="fs-2 text-center">No Similar Artists Found</p>
+
+</div>
+
+
+</body>
+</html>
+
