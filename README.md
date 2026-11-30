@@ -9,6 +9,8 @@ Just visit the website below, as this website is hosted on a free server it will
 
 https://visual-beta-latest.onrender.com/
 
+MusicBrainz has a strict rate limit on requests, so in some cases it is necessary to wait a couple of seconds before reloading a page if a rate limit error shows.
+
 ## Architecture
 
 - **Spring Boot**: Client requests and concurrency was handled using Spring Boot.
